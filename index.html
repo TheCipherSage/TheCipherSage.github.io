@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cipher Sage - Developer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+<style>
+/* Art direction: Cipher Sage developer portfolio
+   Palette: deep dark surfaces, teal accent (#4f98a3), near-black backgrounds
+   Typography: Share Tech Mono (display, digital/synthetic feel) + Inter (body, clean readable)
+   Density: spacious with bold typographic moments */
+
+:root {
+  --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
+  --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
+  --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
+  --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
+  --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
+  --text-3xl:  clamp(2.5rem,   1rem    + 4vw,    5rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+  --space-4: 1rem;    --space-5: 1.25rem; --space-6: 1.5rem;
+  --space-8: 2rem;    --space-10: 2.5rem; --space-12: 3rem;
+  --space-16: 4rem;   --space-20: 5rem;   --space-24: 6rem;
+
+  --radius-sm: 0.25rem; --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;  --radius-xl: 0.75rem;
+
+  --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-display: 'Share Tech Mono', 'Courier New', monospace;
+  --font-body:    'Inter', 'Helvetica Neue', sans-serif;
+
+  --content-narrow:  640px;
+  --content-default: 960px;
+  --content-wide:    1200px;
+}
+
+[data-theme="dark"] {
+  --color-bg:              #0d0d0d;
+  --color-surface:         #111111;
+  --color-surface-2:       #161616;
+  --color-surface-offset:  #1a1a1a;
+  --color-surface-dynamic: #222222;
+  --color-divider:         #242424;
+  --color-border:          #2a2a2a;
+
+  --color-text:         #e8e6e3;
+  --color-text-muted:   #7a7876;
+  --color-text-faint:   #444240;
+  --color-text-inverse: #0d0d0d;
+
+  --color-primary:           #4f98a3;
+  --color-primary-hover:     #62adb8;
+  --color-primary-active:    #3a7f8a;
+  --color-primary-highlight: #1a3035;
+
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.4);
+  --shadow-md: 0 4px 12px oklch(0 0 0 / 0.5);
+  --shadow-lg: 0 12px 32px oklch(0 0 0 / 0.6);
+}
+
+[data-theme="light"] {
+  --color-bg:              #f5f4f0;
+  --color-surface:         #f9f8f5;
+  --color-surface-2:       #ffffff;
+  --color-surface-offset:  #eeece8;
+  --color-surface-dynamic: #e5e3de;
+  --color-divider:         #d8d6d2;
+  --color-border:          #ccc9c4;
+
+  --color-text:         #1a1917;
+  --color-text-muted:   #6a6866;
+  --color-text-faint:   #aaa8a5;
+  --color-text-inverse: #f9f8f5;
+
+  --color-primary:           #01696f;
+  --color-primary-hover:     #0c4e54;
+  --color-primary-active:    #0f3638;
+  --color-primary-highlight: #cedcd8;
+
+  --shadow-sm: 0 1px 2px oklch(0.2 0.01 80 / 0.06);
+  --shadow-md: 0 4px 12px oklch(0.2 0.01 80 / 0.08);
+  --shadow-lg: 0 12px 32px oklch(0.2 0.01 80 / 0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--space-16);
+}
+body {
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+}
+img, picture, svg { display: block; max-width: 100%; }
+button { cursor: pointer; background: none; border: none; font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+a, button { transition: color var(--transition), background var(--transition), border-color var(--transition), opacity var(--transition); }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: var(--radius-sm); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border-width:0; }
+
+.container { max-width: var(--content-default); margin-inline: auto; padding-inline: var(--space-6); }
+.container--wide { max-width: var(--content-wide); }
+.container--narrow { max-width: var(--content-narrow); }
+
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: oklch(from var(--color-bg) l c h / 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  max-width: var(--content-wide); margin-inline: auto;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  color: var(--color-primary);
+  letter-spacing: 0.05em;
+}
+.nav-logo span { color: var(--color-text-muted); }
+.nav-links { display: flex; align-items: center; gap: var(--space-6); }
+.nav-links a {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  letter-spacing: 0.03em;
+}
+.nav-links a:hover { color: var(--color-text); }
+.theme-toggle {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-md);
+}
+.theme-toggle:hover { color: var(--color-text); background: var(--color-surface-offset); }
+@media (max-width: 600px) {
+  .nav-links { gap: var(--space-4); }
+  .nav-links a { display: none; }
+  .nav-links a.nav-cta { display: block; }
+}
+
+.hero {
+  padding: clamp(var(--space-16), 10vw, var(--space-24)) var(--space-6);
+  padding-bottom: clamp(var(--space-12), 8vw, var(--space-20));
+  border-bottom: 1px solid var(--color-border);
+}
+.hero-inner { max-width: var(--content-default); margin-inline: auto; }
+.hero-tag {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--color-primary);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+}
+.hero-name {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+.hero-name .accent { color: var(--color-primary); }
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  color: var(--color-text-muted);
+  line-height: 1.2;
+  margin-bottom: var(--space-8);
+}
+.hero-bio {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  max-width: 58ch;
+  line-height: 1.7;
+  margin-bottom: var(--space-10);
+}
+.hero-bio strong { color: var(--color-text); font-weight: 500; }
+.hero-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--text-sm); font-weight: 500;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--color-primary); color: var(--color-bg); border-color: var(--color-primary); }
+.btn-primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+.btn-ghost { background: transparent; color: var(--color-text-muted); border-color: var(--color-border); }
+.btn-ghost:hover { color: var(--color-text); border-color: var(--color-text-muted); }
+
+.cursor {
+  display: inline-block;
+  width: 2px; height: 1.1em;
+  background: var(--color-primary);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+section { padding: clamp(var(--space-12), 8vw, var(--space-20)) var(--space-6); }
+.section-label {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--color-primary);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  color: var(--color-text);
+  margin-bottom: var(--space-10);
+  line-height: 1.2;
+}
+
+.projects { border-bottom: 1px solid var(--color-border); }
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr));
+  gap: var(--space-4);
+}
+.project-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex; flex-direction: column; gap: var(--space-3);
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+.project-card:hover { box-shadow: var(--shadow-md); border-color: var(--color-primary); }
+.project-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+.project-title { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 400; color: var(--color-text); }
+.project-link-icon { color: var(--color-text-faint); flex-shrink: 0; }
+.project-card:hover .project-link-icon { color: var(--color-primary); }
+.project-desc { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.6; flex: 1; }
+.project-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; padding-top: var(--space-2); }
+.tag {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+  background: var(--color-surface-offset);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 2px var(--space-2);
+  letter-spacing: 0.05em;
+}
+.tag-accent { color: var(--color-primary); border-color: var(--color-primary-highlight); background: var(--color-primary-highlight); }
+
+.stack-section { border-bottom: 1px solid var(--color-border); }
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--space-3);
+}
+.stack-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-3);
+  text-align: center;
+  transition: border-color var(--transition), background var(--transition);
+}
+.stack-item:hover { border-color: var(--color-primary); background: var(--color-surface-2); }
+.stack-icon { font-size: 1.5rem; margin-bottom: var(--space-2); }
+.stack-name { font-family: var(--font-display); font-size: var(--text-xs); color: var(--color-text-muted); letter-spacing: 0.05em; }
+
+.about { border-bottom: 1px solid var(--color-border); background: var(--color-surface); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); align-items: start; }
+@media (max-width: 680px) { .about-grid { grid-template-columns: 1fr; gap: var(--space-8); } }
+.about-text p { font-size: var(--text-base); color: var(--color-text-muted); line-height: 1.75; max-width: 52ch; }
+.about-text p + p { margin-top: var(--space-4); }
+.about-text strong { color: var(--color-text); font-weight: 500; }
+.stats-list { display: flex; flex-direction: column; gap: var(--space-4); }
+.stat-item { display: flex; align-items: baseline; gap: var(--space-3); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-divider); }
+.stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+.stat-value { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-primary); line-height: 1; }
+.stat-label { font-size: var(--text-sm); color: var(--color-text-muted); }
+
+.contact-section { text-align: center; }
+.contact-tagline { font-size: var(--text-base); color: var(--color-text-muted); max-width: 44ch; margin-inline: auto; margin-bottom: var(--space-8); line-height: 1.7; }
+.contact-links { display: flex; justify-content: center; gap: var(--space-4); flex-wrap: wrap; }
+
+footer { border-top: 1px solid var(--color-border); padding: var(--space-8) var(--space-6); }
+.footer-inner { max-width: var(--content-wide); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); }
+.footer-copy { font-family: var(--font-display); font-size: var(--text-xs); color: var(--color-text-faint); letter-spacing: 0.05em; }
+.footer-accent { color: var(--color-primary); }
+
+body::before {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, oklch(0 0 0 / 0.015) 2px, oklch(0 0 0 / 0.015) 4px);
+}
+[data-theme="light"] body::before { display: none; }
+</style>
+</head>
+<body>
+
+<a href="#main" class="sr-only">Skip to content</a>
+
+<header>
+  <nav>
+    <div class="nav-logo"><span>//</span> TheCipherSage</div>
+    <div class="nav-links">
+      <a href="#projects">projects</a>
+      <a href="#stack">stack</a>
+      <a href="#about">about</a>
+      <a href="#contact" class="nav-cta">contact</a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Switch to light mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-tag">// developer portfolio</p>
+    <h1 class="hero-name"><span class="accent">Cipher</span> Sage<span class="cursor"></span></h1>
+    <p class="hero-subtitle">Building with intention.</p>
+    <p class="hero-bio">
+      CS student at <strong>Weber State University</strong> and founder of <strong>Taste of Freedom</strong> - an ice cream business built with as much code as cream. Early in the game, leveling up one commit at a time.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="https://github.com/TheCipherSage" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub Profile</a>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="container">
+    <p class="section-label">// work</p>
+    <h2 class="section-title">What I'm Building</h2>
+    <div class="projects-grid">
+
+      <a href="https://github.com/TheCipherSage/TasteOfFreedom" target="_blank" rel="noopener noreferrer" class="project-card">
+        <div class="project-card-header">
+          <h3 class="project-title">TasteOfFreedom</h3>
+          <svg class="project-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <p class="project-desc">Ice cream brand platform built from the ground up. Menu, ordering system, and full brand experience - using code to grow a real business.</p>
+        <div class="project-tags">
+          <span class="tag tag-accent">active</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+        </div>
+      </a>
+
+      <a href="https://weber-dad89.github.io" target="_blank" rel="noopener noreferrer" class="project-card">
+        <div class="project-card-header">
+          <h3 class="project-title">CS @ Weber State</h3>
+          <svg class="project-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <p class="project-desc">Academic portfolio documenting coursework, projects, and growth as a second-year Computer Science student at Weber State University.</p>
+        <div class="project-tags">
+          <span class="tag">portfolio</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+        </div>
+      </a>
+
+      <div class="project-card" style="opacity: 0.5;">
+        <div class="project-card-header">
+          <h3 class="project-title">TheCipherSage.github.io</h3>
+          <svg class="project-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <p class="project-desc">This portfolio - currently live. More projects and writeups incoming as the build continues.</p>
+        <div class="project-tags">
+          <span class="tag">you are here</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="stack-section" id="stack">
+  <div class="container">
+    <p class="section-label">// tools</p>
+    <h2 class="section-title">Tech Stack</h2>
+    <div class="stack-grid">
+      <div class="stack-item"><div class="stack-icon">&#128225;</div><div class="stack-name">HTML5</div></div>
+      <div class="stack-item"><div class="stack-icon">&#127912;</div><div class="stack-name">CSS3</div></div>
+      <div class="stack-item"><div class="stack-icon">&#9889;</div><div class="stack-name">JavaScript</div></div>
+      <div class="stack-item"><div class="stack-icon">&#128013;</div><div class="stack-name">Python</div></div>
+      <div class="stack-item"><div class="stack-icon">&#128643;</div><div class="stack-name">Git</div></div>
+      <div class="stack-item"><div class="stack-icon">&#128187;</div><div class="stack-name">VS Code</div></div>
+      <div class="stack-item"><div class="stack-icon">&#129303;</div><div class="stack-name">GitHub</div></div>
+      <div class="stack-item" style="opacity:0.4;"><div class="stack-icon">&#43;</div><div class="stack-name">learning</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <p class="section-label">// about</p>
+    <h2 class="section-title">The Cipher Sage Identity</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p><strong>Cipher Sage</strong> is where I go deep. Clean architecture, subtle lore, and code that feels intentional. Still early in the game - second-year CS student at Weber State, self-taught by curiosity and driven by the craft.</p>
+        <p>Outside the classroom I run <strong>Taste of Freedom</strong>, an ice cream brand I'm building from scratch using code as a growth tool. Every system I build there is a real problem I have to solve.</p>
+        <p>Looking to connect with developers, learn from the community, and keep shipping. Every commit counts.</p>
+      </div>
+      <div class="stats-list">
+        <div class="stat-item"><span class="stat-value">2nd</span><span class="stat-label">year CS student, Weber State</span></div>
+        <div class="stat-item"><span class="stat-value">2+</span><span class="stat-label">active repositories</span></div>
+        <div class="stat-item"><span class="stat-value">1</span><span class="stat-label">real business being built in code</span></div>
+        <div class="stat-item"><span class="stat-value">inf</span><span class="stat-label">commits until mastery</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="container container--narrow">
+    <p class="section-label" style="text-align:center;">// connect</p>
+    <h2 class="section-title" style="text-align:center; margin-bottom: var(--space-4);">Get In Touch</h2>
+    <p class="contact-tagline">Tips, collabs, feedback, or just want to follow the build - reach out.</p>
+    <div class="contact-links">
+      <a href="https://github.com/TheCipherSage" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub</a>
+      <a href="mailto:xCipherSagex@gmail.com" class="btn btn-ghost">Email</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">// <span class="footer-accent">TheCipherSage</span> - 2026</span>
+    <span class="footer-copy">Built with intent. Leveling up.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const toggle = document.querySelector('[data-theme-toggle]');
+  const root = document.documentElement;
+  let theme = 'dark';
+  root.setAttribute('data-theme', theme);
+  function setIcon(t) {
+    toggle.innerHTML = t === 'dark'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+    toggle.setAttribute('aria-label', 'Switch to ' + (t === 'dark' ? 'light' : 'dark') + ' mode');
+  }
+  setIcon(theme);
+  toggle.addEventListener('click', function(){
+    theme = theme === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', theme);
+    setIcon(theme);
+  });
+})();
+</script>
+
+</body>
+</html>
